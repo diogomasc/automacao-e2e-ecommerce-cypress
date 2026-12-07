@@ -3,3 +3,9 @@ Cypress.Commands.add("realizarLogout", () => {
     .should("be.visible")
     .click();
 });
+
+Cypress.Commands.add("validarUsuarioLogado", (nome) => {
+  cy.get('a[data-testid="user-greeting"]')
+    .should("be.visible")
+    .and("have.text", `Olá, ${nome}`);
+});

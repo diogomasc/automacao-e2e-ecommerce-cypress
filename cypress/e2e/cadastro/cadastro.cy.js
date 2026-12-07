@@ -83,8 +83,6 @@ describe("Cenário: Cadastro", () => {
       senha: "123456",
       confirmacaoSenha: "123456",
     });
-    cy.get('a[data-testid="user-greeting"]')
-      .should("be.visible")
-      .and("have.text", "Olá, Victor");
+    cy.validarUsuarioLogado("Victor");
   });
 });
