@@ -28,12 +28,22 @@ Cypress.Commands.add("clicarNoBotaoDeRegistro", () => {
 
 Cypress.Commands.add(
   "cadastrarUsuario",
-  (nome, sobrenome, email, senha, confirmacaoSenha) => {
-    cy.prencherPrimeiroNome(nome);
-    cy.prencherPrimeiroSegundoNome(sobrenome);
-    cy.prencherEmail(email);
-    cy.prencherSenha(senha);
-    cy.prencherConfirmacaoSenha(confirmacaoSenha);
+  ({ nome, sobrenome, email, senha, confirmacaoSenha } = {}) => {
+    if (nome) {
+      cy.prencherPrimeiroNome(nome);
+    }
+    if (sobrenome) {
+      cy.prencherPrimeiroSegundoNome(sobrenome);
+    }
+    if (email) {
+      cy.prencherEmail(email);
+    }
+    if (senha) {
+      cy.prencherSenha(senha);
+    }
+    if (confirmacaoSenha) {
+      cy.prencherConfirmacaoSenha(confirmacaoSenha);
+    }
     cy.clicarNoBotaoDeRegistro();
   },
 );
