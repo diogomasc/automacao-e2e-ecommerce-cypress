@@ -15,7 +15,7 @@ describe("Cenário: Cadastro", () => {
       senha: "123456",
       confirmacaoSenha: "1234567",
     });
-    cy.validarMensagemError("Senhas não conferem");
+    cy.validarMensagemErro("Senhas não conferem");
   });
 
   it("Não permitir cadastro sem sobrenome", () => {
@@ -25,7 +25,7 @@ describe("Cenário: Cadastro", () => {
       senha: "123456",
       confirmacaoSenha: "123456",
     });
-    cy.validarMensagemError("Sobrenome é obrigatório");
+    cy.validarMensagemErro("Sobrenome é obrigatório");
   });
 
   it("Não permitir cadastro sem email", () => {
@@ -35,7 +35,7 @@ describe("Cenário: Cadastro", () => {
       senha: "123456",
       confirmacaoSenha: "123456",
     });
-    cy.validarMensagemError("E-mail é obrigatório");
+    cy.validarMensagemErro("E-mail é obrigatório");
   });
 
   it("Não permitir cadastro com email com formato invalido", () => {
@@ -46,7 +46,7 @@ describe("Cenário: Cadastro", () => {
       senha: "123456",
       confirmacaoSenha: "123456",
     });
-    cy.validarMensagemError(
+    cy.validarMensagemErro(
       "E-mail inválido. Formato esperado: email@dominio.com",
     );
   });
@@ -72,7 +72,7 @@ describe("Cenário: Cadastro", () => {
     cy.irParaRegistro();
     cy.cadastrarUsuario(user);
 
-    cy.validarMensagemError("E-mail já está em uso.");
+    cy.validarMensagemErro("E-mail já está em uso.");
   });
 
   it("Permitir cadastro com dados validos", () => {

@@ -1,29 +1,39 @@
+const camposCadastro = {
+  nome: '[data-testid="register-firstname"]',
+  sobrenome: '[data-testid="register-lastname"]',
+  email: '[data-testid="register-email"]',
+  senha: '[data-testid="register-password"]',
+  confirmacaoSenha: '[data-testid="register-confirm-password"]',
+  botaoRegistro: '[data-testid="register-submit"]',
+  classeErro: ".form-error",
+};
+
 Cypress.Commands.add("irParaRegistro", () => {
   cy.visit("/register.html");
 });
 
 Cypress.Commands.add("prencherPrimeiroNome", (primeiroNome) => {
-  cy.get('[data-testid="register-firstname"]').type(primeiroNome);
+  cy.get(camposCadastro.nome).type(primeiroNome);
 });
 
 Cypress.Commands.add("prencherPrimeiroSegundoNome", (segundoNome) => {
-  cy.get('[data-testid="register-lastname"]').type(segundoNome);
+  cy.get(camposCadastro.sobrenome).type(segundoNome);
 });
 
 Cypress.Commands.add("prencherEmail", (email) => {
-  cy.get('[data-testid="register-email"]').type(email);
+  cy.get(camposCadastro.email).type(email);
 });
 
 Cypress.Commands.add("prencherSenha", (senha) => {
-  cy.get('[data-testid="register-password"]').type(senha);
+  cy.get(camposCadastro.senha).type(senha);
 });
 
 Cypress.Commands.add("prencherConfirmacaoSenha", (confirmacaoSenha) => {
-  cy.get('[data-testid="register-confirm-password"]').type(confirmacaoSenha);
+  cy.get(camposCadastro.confirmacaoSenha).type(confirmacaoSenha);
 });
 
 Cypress.Commands.add("clicarNoBotaoDeRegistro", () => {
-  cy.get('[data-testid="register-submit"]').click();
+  cy.get(camposCadastro.botaoRegistro).click();
 });
 
 Cypress.Commands.add(
@@ -52,12 +62,12 @@ Cypress.Commands.add(
 // cy.get('.form-error').should("be.visible").and("contains", mensagem)
 // })
 
-Cypress.Commands.add("validarMensagemError", (mensagemEsperada) => {
+Cypress.Commands.add("validarMensagemErro", (mensagemEsperada) => {
   // A classe .form-error encontra os cinco elementos de erro do cadastro.
   // O filtro seleciona o erro visível antes de ler seu texto.
   return (
     cy
-      .get(".form-error")
+      .get(camposCadastro.classeErro)
       .filter(":visible")
       .should("have.length", 1)
       // Para comparar apenas um trecho, use .and('contain.text', trechoEsperado).
