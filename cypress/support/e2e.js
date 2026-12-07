@@ -1,2 +1,3 @@
-import './cadastro/cadastro'
-import './produto/produto'
+import "./commands";
+import "./cadastro/cadastro";
+import "./produto/produto";
