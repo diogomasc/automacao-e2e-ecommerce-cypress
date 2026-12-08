@@ -2,9 +2,9 @@ const camposProduto = {
   cor: (cor) => `[data-color="${cor}"]`,
   tamanho: (tamanho) => `[data-testid="size-${tamanho}"]`,
   botaoAdicionarAoCarrinho: '[data-testid="add-to-cart-btn"]',
-  contadorDoCarrinho: '[data-testid="cart-counter"]',
-  avisoDeIndisponibilidade: '[data-testid="product-unavailable-warning"]',
-  feedbackAdicaoAoCarrinho: '[data-testid="add-to-cart-feedback"]',
+  contadorCarrinho: '[data-testid="cart-counter"]',
+  feedbackErro: '[data-testid="product-unavailable-warning"]',
+  feedbackSucesso: '[data-testid="add-to-cart-feedback"]',
 };
 
 Cypress.Commands.add("irParaProduto", (id) => {
@@ -19,7 +19,7 @@ Cypress.Commands.add("selecionarTamanho", (tamanho) => {
   return cy.get(camposProduto.tamanho(tamanho)).click();
 });
 
-Cypress.Commands.add("acionarClickAdicionarAoCarrinho", () => {
+Cypress.Commands.add("acionarBotaoAdicionarAoCarrinho", () => {
   return cy.get(camposProduto.botaoAdicionarAoCarrinho).click();
 });
 
@@ -30,28 +30,28 @@ Cypress.Commands.add("adicionarProdutoAoCarrinho", ({ cor, tamanho } = {}) => {
   if (tamanho) {
     cy.selecionarTamanho(tamanho);
   }
-  cy.acionarClickAdicionarAoCarrinho();
+  cy.acionarBotaoAdicionarAoCarrinho();
 });
 
-Cypress.Commands.add("validarContadorDoCarrinho", (quantidadeEsperada) => {
+Cypress.Commands.add("validarContadorCarrinho", (quantidadeEsperada) => {
   return cy
-    .get(camposProduto.contadorDoCarrinho)
+    .get(camposProduto.contadorCarrinho)
     .should("have.text", String(quantidadeEsperada));
 });
 
-Cypress.Commands.add("validarAvisoDeIndisponibilidade", (mensagemEsperada) => {
+Cypress.Commands.add("validarFeedbackProdutoComErro", (mensagemEsperada) => {
   return (
     cy
-      .get(camposProduto.avisoDeIndisponibilidade)
+      .get(camposProduto.feedbackErro)
       .should("be.visible")
       // Para validar apenas um trecho, use .and('contain.text', trechoEsperado).
       .and("have.text", mensagemEsperada)
   );
 });
 
-Cypress.Commands.add("validarAvisoDeAdicaoAoCarrinho", (mensagemEsperada) => {
+Cypress.Commands.add("validarFeedbackProdutoComSucesso", (mensagemEsperada) => {
   return cy
-    .get(camposProduto.feedbackAdicaoAoCarrinho)
+    .get(camposProduto.feedbackSucesso)
     .should("be.visible")
     .and("have.text", mensagemEsperada);
 });

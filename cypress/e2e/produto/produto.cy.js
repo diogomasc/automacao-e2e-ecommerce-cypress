@@ -13,21 +13,21 @@ describe("Cenário: Produto", () => {
   });
 
   it("Não permitir adicionar produto indisponível", () => {
-    cy.validarContadorDoCarrinho("0");
+    cy.validarContadorCarrinho("0");
     cy.adicionarProdutoAoCarrinho({
       ...produtoBase,
       tamanho: dataProduct.tamanhoIndisponivel,
     });
-    cy.validarContadorDoCarrinho("0");
-    cy.validarAvisoDeIndisponibilidade(
+    cy.validarContadorCarrinho("0");
+    cy.validarFeedbackProdutoComErro(
       "O item, tamanho ou cor desejado encontra-se indisponível.",
     );
   });
 
   it("Permitir adicionar produto disponível", () => {
-    cy.validarContadorDoCarrinho("0");
+    cy.validarContadorCarrinho("0");
     cy.adicionarProdutoAoCarrinho(produtoBase);
-    cy.validarContadorDoCarrinho("1");
-    cy.validarAvisoDeAdicaoAoCarrinho("Produto adicionado!");
+    cy.validarContadorCarrinho("1");
+    cy.validarFeedbackProdutoComSucesso("Produto adicionado!");
   });
 });

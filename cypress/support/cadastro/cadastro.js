@@ -4,70 +4,70 @@ const camposCadastro = {
   email: '[data-testid="register-email"]',
   senha: '[data-testid="register-password"]',
   confirmacaoSenha: '[data-testid="register-confirm-password"]',
-  botaoRegistro: '[data-testid="register-submit"]',
-  classeErro: ".form-error",
+  botaoCadastro: '[data-testid="register-submit"]',
+  feedbackErro: ".form-error",
 };
 
 Cypress.Commands.add("irParaRegistro", () => {
   cy.visit("/register.html");
 });
 
-Cypress.Commands.add("prencherPrimeiroNome", (primeiroNome) => {
+Cypress.Commands.add("preencherPrimeiroNome", (primeiroNome) => {
   cy.get(camposCadastro.nome).type(primeiroNome);
 });
 
-Cypress.Commands.add("prencherPrimeiroSegundoNome", (segundoNome) => {
-  cy.get(camposCadastro.sobrenome).type(segundoNome);
+Cypress.Commands.add("preencherSobrenome", (sobrenome) => {
+  cy.get(camposCadastro.sobrenome).type(sobrenome);
 });
 
-Cypress.Commands.add("prencherEmail", (email) => {
+Cypress.Commands.add("preencherEmail", (email) => {
   cy.get(camposCadastro.email).type(email);
 });
 
-Cypress.Commands.add("prencherSenha", (senha) => {
+Cypress.Commands.add("preencherSenha", (senha) => {
   cy.get(camposCadastro.senha).type(senha);
 });
 
-Cypress.Commands.add("prencherConfirmacaoSenha", (confirmacaoSenha) => {
+Cypress.Commands.add("preencherConfirmacaoSenha", (confirmacaoSenha) => {
   cy.get(camposCadastro.confirmacaoSenha).type(confirmacaoSenha);
 });
 
-Cypress.Commands.add("clicarNoBotaoDeRegistro", () => {
-  cy.get(camposCadastro.botaoRegistro).click();
+Cypress.Commands.add("acionarBotaoCadastro", () => {
+  cy.get(camposCadastro.botaoCadastro).click();
 });
 
 Cypress.Commands.add(
   "cadastrarUsuario",
   ({ nome, sobrenome, email, senha, confirmacaoSenha } = {}) => {
     if (nome) {
-      cy.prencherPrimeiroNome(nome);
+      cy.preencherPrimeiroNome(nome);
     }
     if (sobrenome) {
-      cy.prencherPrimeiroSegundoNome(sobrenome);
+      cy.preencherSobrenome(sobrenome);
     }
     if (email) {
-      cy.prencherEmail(email);
+      cy.preencherEmail(email);
     }
     if (senha) {
-      cy.prencherSenha(senha);
+      cy.preencherSenha(senha);
     }
     if (confirmacaoSenha) {
-      cy.prencherConfirmacaoSenha(confirmacaoSenha);
+      cy.preencherConfirmacaoSenha(confirmacaoSenha);
     }
-    cy.clicarNoBotaoDeRegistro();
+    cy.acionarBotaoCadastro();
   },
 );
 
-// Cypress.Commands.add('validarMensagemError', (mensagem) => {
-// cy.get('.form-error').should("be.visible").and("contains", mensagem)
+// Cypress.Commands.add('validarFeedbackCadastroComErro', (mensagemEsperada) => {
+// cy.get('.form-error').should("be.visible").and("contains", mensagemEsperada)
 // })
 
-Cypress.Commands.add("validarMensagemErro", (mensagemEsperada) => {
+Cypress.Commands.add("validarFeedbackCadastroComErro", (mensagemEsperada) => {
   // A classe .form-error encontra os cinco elementos de erro do cadastro.
   // O filtro seleciona o erro visível antes de ler seu texto.
   return (
     cy
-      .get(camposCadastro.classeErro)
+      .get(camposCadastro.feedbackErro)
       .filter(":visible")
       .should("have.length", 1)
       // Para comparar apenas um trecho, use .and('contain.text', trechoEsperado).
