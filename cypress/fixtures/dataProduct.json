@@ -1,0 +1,8 @@
+{
+  "id": "prod-002",
+  "nome": "Calça Jeans Skinny",
+  "cores": ["Azul Escuro", "Preto"],
+  "tamanhos": ["38", "40", "42", "44", "46", "48", "G1", "G2", "G3", "G4"],
+  "tamanhoIndisponivel": "38",
+  "tamanhoDisponivel": "42"
+}
