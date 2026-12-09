@@ -5,7 +5,7 @@ import dataProduct from "../../fixtures/dataProduct.json";
 describe("Cenário: Produto", () => {
   const produtoBase = {
     cor: dataProduct.cores[0],
-    tamanho: dataProduct.tamanhoDisponivel,
+    tamanho: dataProduct.tamanhoDisponivel[0],
   };
 
   beforeEach(() => {
@@ -16,7 +16,7 @@ describe("Cenário: Produto", () => {
     cy.validarContadorCarrinho("0");
     cy.adicionarProdutoAoCarrinho({
       ...produtoBase,
-      tamanho: dataProduct.tamanhoIndisponivel,
+      tamanho: dataProduct.tamanhoIndisponivel[0],
     });
     cy.validarContadorCarrinho("0");
     cy.validarFeedbackProdutoComErro(

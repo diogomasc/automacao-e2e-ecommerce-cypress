@@ -3,6 +3,18 @@
   "nome": "Calça Jeans Skinny",
   "cores": ["Azul Escuro", "Preto"],
   "tamanhos": ["38", "40", "42", "44", "46", "48", "G1", "G2", "G3", "G4"],
-  "tamanhoIndisponivel": "38",
-  "tamanhoDisponivel": "42"
+  "tamanhoIndisponivel": ["38", "40"],
+  "tamanhoDisponivel": ["42", "44", "46", "48", "G1", "G2", "G3", "G4"],
+  "precoUnitarioPorTamanho": [
+    { "tamanho": "38", "preco": 129.0 },
+    { "tamanho": "40", "preco": 129.0 },
+    { "tamanho": "42", "preco": 129.0 },
+    { "tamanho": "44", "preco": 129.0 },
+    { "tamanho": "46", "preco": 135.0 },
+    { "tamanho": "48", "preco": 135.0 },
+    { "tamanho": "G1", "preco": 140.0 },
+    { "tamanho": "G2", "preco": 140.0 },
+    { "tamanho": "G3", "preco": 140.0 },
+    { "tamanho": "G4", "preco": 140.0 }
+  ]
 }
