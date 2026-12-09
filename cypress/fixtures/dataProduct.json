@@ -16,5 +16,28 @@
     { "tamanho": "G2", "preco": 140.0 },
     { "tamanho": "G3", "preco": 140.0 },
     { "tamanho": "G4", "preco": 140.0 }
-  ]
+  ],
+  "cupomDescontoValido": [{
+    "cupom": "DESCONTO10",
+    "desconto": 10,
+    "valorMinimo": 70
+  }, {
+    "cupom": "DESCONTO20",
+    "desconto": 20,
+    "valorMinimo": 100
+  }],
+  "cupomDescontoInvalido": [{
+    "cupom": "DESCONTO30",
+    "desconto": 30,
+    "valorMinimo": 150
+  }, {
+    "cupom": "DESCONTO40",
+    "desconto": 40,
+    "valorMinimo": 200
+  },
+ {
+    "cupom": "DESCONTO50",
+    "desconto": 50,
+    "valorMinimo": 250
+  }]
 }
